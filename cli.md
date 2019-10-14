@@ -22,7 +22,7 @@ To see all the commands, you can run `pegnetd help` for the up to date list of c
 Before running any commands, we want to ensure our `pegnetd` is synced up to the network. You can look for the network's height at https://explorer.factom.com. The status will give us 2 heights. The `syncheight` is the height `pegnetd` is synced too, and `factomheight` is the height the factomd that `pegnetd` is communicating with is synced too. We want these numbers to match the explorer's latest height.
 
 ```
-$ pegnetd status status
+$ pegnetd status
 {"syncheight":214295,"factomheight":214296}
 ```
 
