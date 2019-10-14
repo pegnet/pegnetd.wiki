@@ -1,6 +1,6 @@
 # Installation
 
-`pegnetd` is a daemon that sits ontop of the factom network. Because it is a second layer application, it has dependencies on `factomd` and `factom-walletd`. This article does an excellent job detailing the relationship between all the daemons -> https://factomize.com/how-to-setup-the-pegnet-ecosystem-for-conversions-and-transfers/
+`pegnetd` is a daemon that sits on top of the factom network. Because it is a second layer application, it has dependencies on `factomd` and `factom-walletd`. This article does an excellent job detailing the relationship between all the daemons -> https://factomize.com/how-to-setup-the-pegnet-ecosystem-for-conversions-and-transfers/
 
 ## Prequisites
 - A running `factomd`
@@ -8,7 +8,7 @@
 
 ## Download
 
-All pegnetd releases will be on the releases tab on github (https://github.com/pegnet/pegnetd/releases), and the latest binary can be found and downloaded there. We reccoemend keeping the `pegnetd` binary somewhere that you can remember. You can also move the `pegnetd` binary to it's application folder in your home directory.
+All pegnetd releases will be on the releases tab on Github (https://github.com/pegnet/pegnetd/releases), and the latest binary can be found and downloaded there. We recommend keeping the `pegnetd` binary somewhere that you can remember. You can also move the `pegnetd` binary to it's application folder in your home directory.
 
 From a command prompt/terminal window
 ```
