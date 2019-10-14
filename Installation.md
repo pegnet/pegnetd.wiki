@@ -25,7 +25,7 @@ The default configuration assumes `factomd` and `factom-walletd` are run locally
 From a command prompt/terminal window
 ```
 # If you are on a mac or windows, change this to name of the binary you downloaded.
-cd $HOME/.pegnetd-linux-amd64
+cd $HOME/.pegnetd
 ./pegnetd-linux-amd64
 ```
 
