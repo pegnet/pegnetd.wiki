@@ -90,5 +90,15 @@ jsonrpc2.Error{Code:-32803, Message:"Transaction Not Found", Data:"no matching t
 
 You can query the USD rates of each asset for any recorded block with `get rates`. You can never query the rates for a pending or future block, as those rates have not yet been determined.
 ```
-pegnetd get rates 214297
+$ pegnetd get rates 214297
+{"PEG":"0.00310593","pADA":"0.04136114","pBNB":"18.13408096","pBRL":"0.24215995","pCAD":"0.75588646","pCHF":"1.0029034","pCNY":"0.14149078","pDASH":"70.73233179","pDCR":"16.02819861","pETH":"183.52891717","pEUR":"1.10278143","pFCT":"3.57307797","pGBP":"1.25628772","pHKD":"0.12747476","pINR":"0.01404346","pJPY":"0.00922649","pKRW":"0.00084468","pLTC":"56.71646036","pMXN":"0.05192511","pPHP":"0.01939093","pRVN":"0.03557481","pSGD":"0.73062243","pUSD":"1","pXAG":"17.63606222","pXAU":"1492.53731343","pXBC":"226.52878574","pXBT":"8323.63169694","pXLM":"0.06346104","pXMR":"52.93867928","pZEC":"37.06211789"}
+```
+
+## issuance
+
+If you are curious what the total amount of each asset exists on the network, you can use the `issuance` command.
+
+```
+$ pegnetd issuance
+{"sync-status":{"syncheight":214297,"factomheight":214297},"issuance":{"PEG":"50627421.95022136","pADA":"91.7474151","pBNB":"0.23964155","pBRL":"15.53769559","pCAD":"5.05757599","pCHF":"20.31773352","pCNY":"27.16169709","pDASH":"0.05317841","pDCR":"0.21694146","pETH":"18.38430641","pEUR":"12.85311327","pFCT":"38463.0188198","pGBP":"3.08496745","pHKD":"29.80001159","pINR":"269.81732013","pJPY":"406.94137315","pKRW":"4547.20374337","pLTC":"0.06640888","pMXN":"74.28080364","pPHP":"197.17349003","pRVN":"143911.45402388","pSGD":"5.24774284","pUSD":"3689.1585855","pXAG":"100.29803207","pXAU":"1.46856894","pXBC":"0.01623103","pXBT":"0.41840524","pXLM":"61.58039443","pXMR":"0.06690407","pZEC":"0.10101202"}}
 ```
