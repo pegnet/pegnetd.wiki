@@ -13,6 +13,6 @@ See [Installation](./Installation) for running `pegnetd`!
 ## Mining
 If you are looking for mining documentation, you can go over to the `pegnet` wiki: https://github.com/pegnet/PegNet/wiki.
 
-## FAQ
-Not sure what PegNet is? Checkout https://pegnet.org/!
+## Help
+Not sure what PegNet is? Check out https://pegnet.org/ or our [FAQ](https://github.com/pegnet/pegnet/wiki/FAQ).
 
