@@ -9,6 +9,76 @@ The API will follow [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specifi
 This standard covers RPC API version `v1`
 
 
+### `get-sync-status` :
+
+Return the current heights synced by `pegnetd` and the factomd it is communicating with.
+
+#### Request:
+
+```
+curl -X POST --data-binary \
+'{"jsonrpc": "2.0", "id": 0, "method":"get-sync-status"}' \
+-H 'content-type:text/plain;' http://localhost:8070/v1
+```
+
+#### Response:
+
+```json
+{  
+   "jsonrpc":"2.0",
+   "result":{  
+      "syncheight":214301,
+      "factomheight":214301
+   },
+   "id":0
+}
+
+```
+
+<br/>
+
+### `get-transaction`:
+
+Returns if a given entry hash is a pegnet transaction, and if so returns the transaction. Because pegnet is intended to integrate with FAT, the param `chainid` is required, and is always `cffce0f409ebba4ed236d49d89c70e4bd1f1367d86402a3363366683265a242d` for all pegnet transactions and conversions.
+
+#### Request:
+
+```
+curl -X POST --data-binary \
+'{"jsonrpc": "2.0", "id": 0, "method":"get-transaction",
+"params":{"chainid":"cffce0f409ebba4ed236d49d89c70e4bd1f1367d86402a3363366683265a242d","entryhash":"9254475b3a05bd275b7fdcd161dae45be4973b700a7bf0e53073a57bbcae36df"}}' \
+-H 'content-type:text/plain;' http://localhost:8070/v1
+```
+
+#### Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "entryhash": "9254475b3a05bd275b7fdcd161dae45be4973b700a7bf0e53073a57bbcae36df",
+    "timestamp": 0,
+    "data": {
+      "version": 1,
+      "transactions": [
+        {
+          "input": {
+            "address": "FA2qLL7t8Te5ay5oUcjLQJhakPUnKe5rNFaCTssmaLjPz1gPwUKz",
+            "amount": 361235032,
+            "type": "pBRL"
+          },
+          "conversion": "pXBC",
+          "metadata": null
+        }
+      ]
+    }
+  },
+  "id": 0
+}
+
+```
+
+<br/>
 
 ### `get-pegnet-issuance` :
 
@@ -123,6 +193,63 @@ curl -X POST --data-binary \
    },
    "id":0
 }
+```
+
+<br/>
+
+### `get-pegnet-rates`:
+
+Returns the pegnet conversion rates for a given block height.
+
+#### Request:
+
+```
+curl -X POST --data-binary \
+'{"jsonrpc": "2.0", "id": 0, "method":"get-pegnet-rates",
+"params":{"height":213000}}' \
+-H 'content-type:text/plain;' http://localhost:8070/v1
+```
+
+#### Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "PEG": 0,
+    "pADA": 3974089,
+    "pBNB": 1567649568,
+    "pBRL": 24646300,
+    "pCAD": 75119063,
+    "pCHF": 100467172,
+    "pCNY": 13989136,
+    "pDASH": 6946832822,
+    "pDCR": 1668878643,
+    "pETH": 17633014348,
+    "pEUR": 109799615,
+    "pFCT": 362154294,
+    "pGBP": 123334369,
+    "pHKD": 12755583,
+    "pINR": 1411920,
+    "pJPY": 935059,
+    "pKRW": 83871,
+    "pLTC": 5736385888,
+    "pMXN": 5124197,
+    "pPHP": 1935040,
+    "pRVN": 3086664,
+    "pSGD": 72519997,
+    "pUSD": 100000000,
+    "pXAG": 1753985933,
+    "pXAU": 150375939849,
+    "pXBC": 22310754166,
+    "pXBT": 812762606639,
+    "pXLM": 5913512,
+    "pXMR": 5669451886,
+    "pZEC": 3700509005
+  },
+  "id": 0
+}
+
 ```
 
 <br/>
