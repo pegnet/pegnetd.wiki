@@ -11,7 +11,7 @@ This standard covers RPC API version `v1`
 Methods
 + [`get-sync-status` :](#-get-sync-status---)
 + [`get-transaction`:](#-get-transaction--)
-+ [`get-pegnet-issuance` :](#-get-pegnet-issuance---)
++ [`get-pegnet-issuance` :](#get-pegnet-issuance-)
 + [`get-pegnet-balances` :](#-get-pegnet-balances---)
 + [`get-pegnet-rates`:](#-get-pegnet-rates--)
 
