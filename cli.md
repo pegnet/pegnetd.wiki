@@ -1,0 +1,94 @@
+# Command Line Application
+
+`pegnetd` comes with a cli to interact with the daemon. The binary `pegnetd` could be a variety of names depending on your system. For the purpose of this guide, we will be using `pegnetd` as the executable downloaded from the releases page. If you want to be able to copy paste these commands, you can create a simple alias:
+
+```
+echo "Aliasing 'pegnetd' to the executable. Replace 'pegnetd-linux-amd64' with the executable you downloaded!"
+alias pegnetd=./pegnetd-linux-amd64
+```
+
+If you placed your binary in your `pegnetd` application folder, we need to change our directory there before running any commands.
+
+```
+cd $HOME/.pegnetd
+```
+
+# Commands
+
+To see all the commands, you can run `pegnetd help` for the up to date list of commands provided by the cli. Each command can be further inspected by `pegnetd help <command>`, such as `pegnetd help balances`. When doing a help, the command arguments are provided as well as an example and description.
+
+## status
+
+Before running any commands, we want to ensure our `pegnetd` is synced up to the network. You can look for the network's height at https://explorer.factom.com. The status will give us 2 heights. The `syncheight` is the height `pegnetd` is synced too, and `factomheight` is the height the factomd that `pegnetd` is communicating with is synced too. We want these numbers to match the explorer's latest height.
+
+```
+$ pegnetd status status
+{"syncheight":214295,"factomheight":214296}
+```
+
+## balances
+
+This command will list all the pegnet balances for a given factoid address.
+
+```
+$ pegnetd balances FA2CEc2JSkhuckEXy42K111MvM9bycUDkbrrHjd9bNkBfvPBSGKd
+{"PEG":"0","pADA":"0","pBNB":"0","pBRL":"0","pCAD":"0","pCHF":"0","pCNY":"0","pDASH":"0","pDCR":"0","pETH":"0","pEUR":"0","pFCT":"0","pGBP":"0","pHKD":"0","pINR":"0","pJPY":"0","pKRW":"0","pLTC":"0","pMXN":"0","pPHP":"0","pRVN":"0","pSGD":"0","pUSD":"0","pXAG":"0","pXAU":"0","pXBC":"0","pXBT":"0","pXLM":"0","pXMR":"0","pZEC":"0"}
+```
+
+## balance
+
+Often we only care about the balances of a single asset owned by a factoid address. We can query for the balance of 1 asset like so:
+
+```
+$ pegnetd balance PEG FA2CEc2JSkhuckEXy42K111MvM9bycUDkbrrHjd9bNkBfvPBSGKd
+0 PEG
+```
+
+## newtx (Transaction)
+
+Once you have a balance, you can begin making transactions. A transaction is when you are sending a single type of asset from 1 address to another. To make a tx requires 1 EC. If you are unsure of how to obtain EC, you can read [this](https://github.com/pegnet/PegNet/wiki/Acquire-Entry-Credits). To send this example tx, you would need to own the EC address `EC3eX8VxGH64Xv3NFd9g4Y7PxSMnH3EGz5jQQrrQS8VZGnv4JY2K` and `FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q` in `factom-walletd`, and have enough PEG and 1 EC for the transaction.
+
+```
+$ pegnetd newtx EC3eX8VxGH64Xv3NFd9g4Y7PxSMnH3EGz5jQQrrQS8VZGnv4JY2K  FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q PEG 200 FA32xV6SoPBSbAZAVyuiHWwyoMYhnSyMmAHZfK29H8dx7bJXFLja
+transaction sent:
+	 EntryHash: 65bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf
+	    Commit: e77eed093cc24fe961210e6f892f403c19467f3e2b6e1b9d81484dad9d1d30b6
+```
+
+The tx will be applied when the block is complete. You can use a blockchain explorer to confirm your entryhash has made it into the blockchain. Wait at least 10minutes before considering redoing the transaction.
+
+## newcvt (Conversion)
+
+A conversion converts 1 asset type into another using the conversion rates determined by the miners on the network. The resulting asset is still owned by the same address, meaning you cannot convert funds to a new address, only within a single address. To convert 100 PEG into pUSD, you will need to own `EC3eX8VxGH64Xv3NFd9g4Y7PxSMnH3EGz5jQQrrQS8VZGnv4JY2K` and `FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q` in `factom-walletd` and have enough PEG and 1 EC to do the conversion.
+
+**NOTE**: If you make a conversion at block height 10, the conversion is not applied until height 11, using the rates in height 11. This means the conversion rates used are in the future, and unknown at the time you make the conversion. Conversions can take up to 20mins to be processed.
+
+```
+$ pegnetd newcvt EC3eX8VxGH64Xv3NFd9g4Y7PxSMnH3EGz5jQQrrQS8VZGnv4JY2K FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q PEG 100 pUSD
+conversion sent:
+	 EntryHash: 14f0033bb54b91258ce58a4b6325c5ec251af3805c48fbede1f8ee29d78bd8e3
+	    Commit: 8095e0713dc51c5c30ae074f2fafa8af89d447f3f9ad9bb43ba63f067341df19
+```
+
+## get tx
+
+After making a transaction, you will want to confirm it was a valid transaction. If you are given an entryhash to confirm a payment for example, a blockchain explorer is **NOT** sufficient. Just because a tx was recorded on chain, does not mean it is valid. To confirma a valid tx:
+
+```
+$ pegnetd get tx 64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf
+{"entryhash":"64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf","timestamp":0,"data":{"transactions":[{"input":{"address":"FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g","amount":1,"type":"PEG"},"metadata":null,"transfers":[{"address":"FA3JJ9pFqbuawkR1U8pfp2e4jYET6odV3vruQAHydHVj2uLcu7hF","amount":1}]}],"version":1}}
+```
+
+An invalid transaction will return:
+```
+Failed to make RPC request
+Details:
+jsonrpc2.Error{Code:-32803, Message:"Transaction Not Found", Data:"no matching tx-id was found"}
+```
+
+## get rates
+
+You can query the USD rates of each asset for any recorded block with `get rates`. You can never query the rates for a pending or future block, as those rates have not yet been determined.
+```
+pegnetd get rates 214297
+```
