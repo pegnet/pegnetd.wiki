@@ -8,6 +8,14 @@ The API will follow [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specifi
 
 This standard covers RPC API version `v1`
 
+Methods
++ [`get-sync-status` :](#-get-sync-status---)
++ [`get-transaction`:](#-get-transaction--)
++ [`get-pegnet-issuance` :](#-get-pegnet-issuance---)
++ [`get-pegnet-balances` :](#-get-pegnet-balances---)
++ [`get-pegnet-rates`:](#-get-pegnet-rates--)
+
+
 
 ### `get-sync-status` :
 
