@@ -1,5 +1,5 @@
   * [Home](./Home)
-  * [Installation] (./Installation)
-  * [CLI] (./CLI)
+  * [Installation](./Installation)
+  * [Command Line Application](./cli)
   * [Developers](./Developers)
      * [API](./API)
