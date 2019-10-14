@@ -6,7 +6,7 @@ The API will follow [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specifi
 
 ## API Version
 
-This standard covers RPC API version `v1`. The `pegnetd` is used for reading the pegnet chain. If you wish to write conversions, all factom entries follow this format: https://hackmd.io/EfSzduXqQ8yyD9vBYK3E-w?view.
+This standard covers RPC API version `v1`. The `pegnetd` is used for reading the pegnet chain. If you wish to write conversions/transactions, all factom entries follow this format: https://hackmd.io/EfSzduXqQ8yyD9vBYK3E-w?view.
 
 All transaction format validation can be found in this directory: https://github.com/pegnet/pegnetd/tree/master/fat/fat2. If you wish to build transactions using the library, you can use the [cli as a guide](https://github.com/pegnet/pegnetd/blob/49f8efdf0b9bc011e3f8cbfbc8ae68322730b02d/cmd/api.go#L104-L118).
 
