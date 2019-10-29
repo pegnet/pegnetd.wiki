@@ -297,7 +297,7 @@ curl -X POST --data-binary \
 
 <br/>
 
-### `get-transaction-status`:
+### `get-transactions`:
 
 Returns a set of up to 50 transactions for the given parameters. The only requirement is setting either entryhash, address, or height. All other parameters are optional.
 
