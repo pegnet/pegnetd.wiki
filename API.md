@@ -322,6 +322,7 @@ The results come in the form of up to 50 Transactions with a specific type. Each
 The list of transactions is an object with the following potential keys:
 
 * `hash` (hex encoded bytes): For transfers, conversions, and coinbases, this is the relevant entry hash. For burns, this is the txid.
+* `txid` ([TxIndex]-[Hash]): All hashes potentially contain multiple transactions. Every transaction associated with hash also has a transaction index. By using the transaction index as a prefix to the hash, a specific transaction in the set can be identified.
 * `height` (integer): The height that the transaction was written to the chain.
 * `timestamp` (string): The timestamp of when the transaction was written to the chain.
 * `executed` (integer): Status indicator. `-1` means rejected due to insufficient balance, `0` means pending, otherwise it is the height the transaction was applied.
