@@ -74,11 +74,11 @@ conversion sent:
 
 ## get tx
 
-After making a transaction, you will want to confirm it was a valid transaction. If you are given an entryhash to confirm a payment for example, a blockchain explorer is **NOT** sufficient. Just because a tx was recorded on chain, does not mean it is valid. To confirma a valid tx:
+After making a transaction, you will want to confirm it was a valid transaction. If you are given a pegnet txid, you can use the `get tx` cli command to confirm a payment. A Factom blockchain explorer is **NOT** sufficient. Just because a tx was recorded on chain, does not mean it is valid and executed. The explorer must specifically support pegnet to properly indicate if a tx was executed. If the `get tx` command returns transaction data, that means it was executed.
 
 ```
-$ pegnetd get tx 64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf
-{"entryhash":"64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf","timestamp":0,"data":{"transactions":[{"input":{"address":"FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g","amount":1,"type":"PEG"},"metadata":null,"transfers":[{"address":"FA3JJ9pFqbuawkR1U8pfp2e4jYET6odV3vruQAHydHVj2uLcu7hF","amount":1}]}],"version":1}}
+$ pegnetd get tx 00-64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf
+{"actions":[{"executed":214297,"fromaddress":"FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g","fromamount":1,"fromasset":"PEG","hash":"64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf","height":214297,"outputs":[{"address":"FA3JJ9pFqbuawkR1U8pfp2e4jYET6odV3vruQAHydHVj2uLcu7hF","amount":1}],"timestamp":"2019-10-14T11:44:00-05:00","txaction":1,"txid":"0-64bdda388e7957d038fe01696f67125230bae750506866aa801894ecac3c86bf","txindex":0}],"count":1,"nextoffset":0}
 ```
 
 An invalid transaction will return:
@@ -87,6 +87,25 @@ Failed to make RPC request
 Details:
 jsonrpc2.Error{Code:-32803, Message:"Transaction Not Found", Data:"no matching tx-id was found"}
 ```
+
+## get txs
+
+This allows you to grab all transactions for a height, hash, or address.
+
+```
+$ pegnetd get txs FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g
+{"actions":[{"executed":213869,"fromaddress":"FA2mPQpBhr7f9XtXMVhsYQjNzsMGv1sqk2dTZp1NyTBuCaR6BjLM","fromamount":209846358175,"fromasset":"PEG","hash":"8cc6bfd35330f0ae8e71a425a7cd50aec07780ea0f462b345addf0190c1e8803","height":213869,"outputs":[{"address":"FA2Z4BSZzSUcnLUsCrPBjXNMKUQaXFGtY3SdFYYuMbzsBkMtcHBX","amount":209846358175}],"timestamp":"2019-10-11T12:17:00-05:00","txaction":1,"txid":"0-8cc6bfd35330f0ae8e71a425a7cd50aec07780ea0f462b345addf0190c1e8803","txindex":0},
+...
+],"count":3,"nextoffset":0}
+```
+
+Multiple transactions are returned. You can also filter by type by providing a combination of `--burn`, --coin`, `--cvt`, and `--tran`. Like to see only burns:
+
+```
+$ pegnetd get txs FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g --burn
+{"actions":[{"executed":207480,"fromaddress":"FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g","fromamount":100000000,"fromasset":"FCT","hash":"e8679cb79611217bbae3562c5092a29ac97eb7624dc20d1ad1e50913af85263d","height":207480,"timestamp":"2019-08-27T16:26:20-05:00","toamount":100000000,"toasset":"pFCT","txaction":4,"txid":"0-e8679cb79611217bbae3562c5092a29ac97eb7624dc20d1ad1e50913af85263d","txindex":0},{"executed":212576,"fromaddress":"FA28MV2VvvsdjjgXoHwsadtMWqM5mt7bZU3hMjLuDLLN1DBhK48g","fromamount":100000000,"fromasset":"FCT","hash":"fd69a19dc88295b0165479b41a992291cc0fd89b28fcb3f956bbadccb884b607","height":212576,"timestamp":"2019-10-02T12:22:51-05:00","toamount":100000000,"toasset":"pFCT","txaction":4,"txid":"0-fd69a19dc88295b0165479b41a992291cc0fd89b28fcb3f956bbadccb884b607","txindex":0}],"count":2,"nextoffset":0}
+```
+
 
 ## get rates
 
