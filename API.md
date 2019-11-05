@@ -55,14 +55,14 @@ curl -X POST --data-binary \
 
 ### `get-transaction`:
 
-Returns if a given entry hash is a pegnet transaction, and if so returns the transaction. Because pegnet is intended to integrate with FAT, the param `chainid` is required, and is always `cffce0f409ebba4ed236d49d89c70e4bd1f1367d86402a3363366683265a242d` for all pegnet transactions and conversions.
+Returns the given pegnet transaction if it exists. All txids are in the format `[TxIndex]-[TxHash]`. If the hash exists, but not the index, the result is `Transaction Not Found`. The response is still an array, as the underlying functionality is provided by the `get-transactions` call. You can see the documentation for that call for additional parameters. The main difference is that this call **only** accepts a `txid` as the search parameter. All calls should return at most 1 transaction in the array.
 
 #### Request:
 
 ```
 curl -X POST --data-binary \
 '{"jsonrpc": "2.0", "id": 0, "method":"get-transaction",
-"params":{"chainid":"cffce0f409ebba4ed236d49d89c70e4bd1f1367d86402a3363366683265a242d","entryhash":"9254475b3a05bd275b7fdcd161dae45be4973b700a7bf0e53073a57bbcae36df"}}' \
+"params":{"txid":"00-c99dedea0e4e0c40118fe7e4d515b23cc0489269c8cef187b4f15a4ccbd880be"}}' \
 -H 'content-type:text/plain;' http://localhost:8070/v1
 ```
 
@@ -72,26 +72,27 @@ curl -X POST --data-binary \
 {
   "jsonrpc": "2.0",
   "result": {
-    "entryhash": "9254475b3a05bd275b7fdcd161dae45be4973b700a7bf0e53073a57bbcae36df",
-    "timestamp": 0,
-    "data": {
-      "version": 1,
-      "transactions": [
-        {
-          "input": {
-            "address": "FA2qLL7t8Te5ay5oUcjLQJhakPUnKe5rNFaCTssmaLjPz1gPwUKz",
-            "amount": 361235032,
-            "type": "pBRL"
-          },
-          "conversion": "pXBC",
-          "metadata": null
-        }
-      ]
-    }
+    "actions": [
+      {
+        "hash": "c99dedea0e4e0c40118fe7e4d515b23cc0489269c8cef187b4f15a4ccbd880be",
+        "txid": "0-c99dedea0e4e0c40118fe7e4d515b23cc0489269c8cef187b4f15a4ccbd880be",
+        "height": 206590,
+        "timestamp": "2019-08-20T16:11:00-05:00",
+        "executed": 206590,
+        "txindex": 0,
+        "txaction": 3,
+        "fromaddress": "FA2mPQpBhr7f9XtXMVhsYQjNzsMGv1sqk2dTZp1NyTBuCaR6BjLM",
+        "fromasset": "",
+        "fromamount": 0,
+        "toasset": "PEG",
+        "toamount": 80000000000
+      }
+    ],
+    "count": 1,
+    "nextoffset": 0
   },
   "id": 0
 }
-
 ```
 
 <br/>
