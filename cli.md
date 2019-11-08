@@ -46,6 +46,16 @@ $ pegnetd balance PEG FA2CEc2JSkhuckEXy42K111MvM9bycUDkbrrHjd9bNkBfvPBSGKd
 0 PEG
 ```
 
+## burn
+
+Burn allows you to convert FCT -> pFCT and get into the pegnet ecosystem. To run the command, factom-walletd is required to have the FCT address, and a factomd must be accessible. The command generates a factoid transaction. The amount field is in FCT.
+
+```
+$ pegnetd burn FA2CEc2JSkhuckEXy42K111MvM9bycUDkbrrHjd9bNkBfvPBSGKd 5
+Successfully submitted the transaction
+Transaction ID: ca30aea558af2a7d3d5fe74039ecc158d7ad2bcc9ebbcf9c42f30b257381cde7
+```
+
 ## newtx (Transaction)
 
 Once you have a balance, you can begin making transactions. A transaction is when you are sending a single type of asset from 1 address to another. To make a tx requires 1 EC. If you are unsure of how to obtain EC, you can read [this](https://github.com/pegnet/PegNet/wiki/Acquire-Entry-Credits). To send this example tx, you would need to own the EC address `EC3eX8VxGH64Xv3NFd9g4Y7PxSMnH3EGz5jQQrrQS8VZGnv4JY2K` and `FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q` in `factom-walletd`, and have enough PEG and 1 EC for the transaction.
