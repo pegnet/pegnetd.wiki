@@ -1,5 +1,9 @@
-# Daemon API Documentation
+Developers have two options for how to interact with the PegNet Daemon (pegnetd):
+- [JSON RPC API](./API)
+- [Command Line Application (CLI)](./cli)
 
-For developers, the daemon can respond to REST api calls. This is how the cli interacts with the daemon.
+If you are seeking PegNet miner documentation, the associated CLI commands can be seen on the relevant pages:
+- [Running PegNet Miner](https://github.com/pegnet/pegnet/wiki/Running-Pegnet-Miner)
+- [Miner Performance](https://github.com/pegnet/pegnet/wiki/Miner-Performance)
 
-[API Documentation](./API)
+If you are a developer seeking to contribute to the PegNet ecosystem, see the [Contributing Quickstart](https://github.com/pegnet/pegnet/wiki/Developer-Quickstart).
