@@ -1,0 +1,7 @@
+# Calculating a Conversion
+
+In Peget, the miners are the oracles that report the market prices for each given asset. The conversion price however the conversion price used is not just the miner reported rate. Instead a solution we are calling **ARC** (Average Rate Conversion) is used to find the conversion rate. This solution reduces the volatility of crypto assets on peget, which is necessary given the **0% slippage** and **unlimited liquidity** on its pegged assets.
+
+To read about how ARC works, all the formulas are detailed in our docs [here](https://pegnet.org/docs/pdfdocs/calculatingconversions.pdf)
+
+As a trader, to know what the effects of arc are, `pegnetd` has a command called [`get price`](https://github.com/pegnet/pegnetd/wiki/cli#get-price) that will return the buy and sell prices of an asset or pair at a given height. The prices of the next block are not known but can be estimated by taking the prices of the current height. The closer the buy and sell price are together, the less volatile the market is, and the tighter the spread between the buy and sell will be. If the current market price is outside the current buy/sell price, then the next buy/sell price could have a larger spread. It should be known all spreads are reduced by 1% on both sides of the price on pegnet so that low volatile markets have a 0% spread.
