@@ -18,7 +18,6 @@ All transaction format validation can be found in this directory: https://github
 + [`get-pegnet-issuance` :](#get-pegnet-issuance-)
 + [`get-pegnet-balances` :](#get-pegnet-balances-)
 + [`get-pegnet-rates`:](#get-pegnet-rates)
-+ [`get-pegnet-spreads`:](#get-pegnet-spreads)
 + [`get-transaction-status`:](#get-transaction-status)
 + [`get-transactions`:](#get-transactions)
 
