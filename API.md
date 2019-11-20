@@ -18,6 +18,7 @@ All transaction format validation can be found in this directory: https://github
 + [`get-pegnet-issuance` :](#get-pegnet-issuance-)
 + [`get-pegnet-balances` :](#get-pegnet-balances-)
 + [`get-pegnet-rates`:](#get-pegnet-rates)
++ [`get-pegnet-spreads`:](#get-pegnet-spreads)
 + [`get-transaction-status`:](#get-transaction-status)
 + [`get-transactions`:](#get-transactions)
 
@@ -267,6 +268,84 @@ curl -X POST --data-binary \
   "id": 0
 }
 
+```
+
+<br/>
+
+### `get-pegnet-spreads`:
+
+Returns the pegnet conversion pricing and spread information. This can be used to find the buy/sell price for any given asset pairing. To calculate the buy/sell price, consult the Pricing section near the bottom of the [Calculating Conversions](https://pegnet.org/docs/pdfdocs/calculatingconversions.pdf) document.
+
+#### Request:
+
+```
+curl -X POST --data-binary \
+'{"jsonrpc": "2.0", "id": 0, "method":"get-pegnet-spreads",
+"params":{"height":206920}}' \
+-H 'content-type:text/plain;' http://localhost:8070/v1
+```
+
+#### Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "PEG": {
+      "marketrate": 0,
+      "movingaverage": 0
+    },
+    "pADA": {
+      "marketrate": 4980000,
+      "movingaverage": 4968882
+    },
+    "pBNB": {
+      "marketrate": 2718420000,
+      "movingaverage": 2701532388
+    },
+    "pBRL": {
+      "marketrate": 24270000,
+      "movingaverage": 24527085
+    },
+    "pCAD": {
+      "marketrate": 75000000,
+      "movingaverage": 75072951
+    },
+
+   
+    ...
+
+    "pXAG": {
+      "marketrate": 1741790000,
+      "movingaverage": 1707190612
+    },
+    "pXAU": {
+      "marketrate": 152671750000,
+      "movingaverage": 149954583750
+    },
+    "pXBC": {
+      "marketrate": 31654770000,
+      "movingaverage": 30954527375
+    },
+    "pXBT": {
+      "marketrate": 1040807850000,
+      "movingaverage": 1016876596492
+    },
+    "pXLM": {
+      "marketrate": 6870000,
+      "movingaverage": 6672363
+    },
+    "pXMR": {
+      "marketrate": 8215260000,
+      "movingaverage": 8182495749
+    },
+    "pZEC": {
+      "marketrate": 5107760000,
+      "movingaverage": 5091501388
+    }
+  },
+  "id": 0
+}
 ```
 
 <br/>
