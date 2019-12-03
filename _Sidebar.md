@@ -9,6 +9,7 @@
      * [Miner Performance](https://github.com/pegnet/pegnet/wiki/Miner-Performance)
      * [Hardware Benchmarks](https://github.com/pegnet/pegnet/wiki/Benchmarks)
   * [Transactions & Conversions](https://github.com/pegnet/pegnetd/wiki)
+     * [Peg Conversions](https://github.com/pegnet/pegnetd/wiki/PEG-Conversions)
      * [Installation](https://github.com/pegnet/pegnetd/wiki/Installation)
      * [Developers](https://github.com/pegnet/pegnetd/wiki/Developers)
         * [API](https://github.com/pegnet/pegnetd/wiki/API)
