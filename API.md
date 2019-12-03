@@ -20,6 +20,7 @@ All transaction format validation can be found in this directory: https://github
 + [`get-pegnet-rates`:](#get-pegnet-rates)
 + [`get-transaction-status`:](#get-transaction-status)
 + [`get-transactions`:](#get-transactions)
++ [`get-rich-list`:](#get-rich-list)
 
 ----------------
 
@@ -982,3 +983,37 @@ curl -X POST --data-binary \
 ```
 
 <br />
+
+### `get-rich-list`:
+
+Returns the rich list of addresses for all assets or a specific asset. Exclude the `asset` field to get the global rich list including all assets.
+
+#### Request:
+
+```
+curl -X POST --data-binary \
+'{"jsonrpc": "2.0", "id": 0, "method":"get-rich-list",
+"params":{"asset":"PEG", "count":10}}' \
+-H 'content-type:text/plain;' http://localhost:8070/v1
+```
+
+#### Response:
+
+```json
+{  
+   "jsonrpc":"2.0",
+   "result":[  
+      {  
+         "address":"FA28wF5WSfXVJB5kzLTwsLiGRS4qgAo5iVg4k3fqVPQmNK7PoLhY",
+         "amount":99800000000000,
+         "pusd":388174096000
+      },
+      {  
+         "address":"FA2jK2HcLnRdS94dEcU27rF3meoJfpUcZPSinpb7AwQvPRY6RL1Q",
+         "amount":700000000000,
+         "pusd":2722664000
+      }
+   ],
+   "id":0
+}
+```
