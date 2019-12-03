@@ -125,6 +125,20 @@ $ pegnetd get rates 214297
 {"PEG":"0.00310593","pADA":"0.04136114","pBNB":"18.13408096","pBRL":"0.24215995","pCAD":"0.75588646","pCHF":"1.0029034","pCNY":"0.14149078","pDASH":"70.73233179","pDCR":"16.02819861","pETH":"183.52891717","pEUR":"1.10278143","pFCT":"3.57307797","pGBP":"1.25628772","pHKD":"0.12747476","pINR":"0.01404346","pJPY":"0.00922649","pKRW":"0.00084468","pLTC":"56.71646036","pMXN":"0.05192511","pPHP":"0.01939093","pRVN":"0.03557481","pSGD":"0.73062243","pUSD":"1","pXAG":"17.63606222","pXAU":"1492.53731343","pXBC":"226.52878574","pXBT":"8323.63169694","pXLM":"0.06346104","pXMR":"52.93867928","pZEC":"37.06211789"}
 ```
 
+## richlist
+
+To get the global richlist in terms of pUSD
+
+```
+pegnetd richlist
+```
+
+To get the richlist of an asset
+
+```
+pegnetd richlist pXBT
+```
+
 ## issuance
 
 If you are curious what the total amount of each asset exists on the network, you can use the `issuance` command.
