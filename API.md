@@ -339,9 +339,9 @@ The list of transactions is an object with the following potential keys:
 * `fromamount` (integer): The amount was sent in Pegtoshis. For Coinbases, this is blank.
 * `toasset` (string): The destination pAsset. For Transfers, this is blank.
 * `toamount` (integer): The amount of pAsset the address was credited with. For pending Conversions, this is 0, otherwise it contains the actual amount. For Transfers, this is 0. 
-* `outputs` (list): For transfers, this is a list that contains the set of outputs. There is at least one output in the list. For all other types, this is blank.
+* `outputs` (list): For transfers, this is a list that contains the set of outputs. There is at least one output in the list. For conversions into PEG (pXXX -> PEG), the outputs can also contain a refund amount in the original pXXX asset. Since PEG conversions have a limit, partial conversions exist. For all other types, this is blank.
 
-The list of outputs contains objects with an `address` and an `amount` field.
+The list of outputs contains objects with an `address` and an `amount` field. The `amount` units are always in `fromasset` units.
 
 #### Request:
 
