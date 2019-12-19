@@ -303,7 +303,7 @@ curl -X POST --data-binary \
 
 ### `get-transactions`:
 
-Returns a set of up to 50 transactions for the given parameters. The only requirement is setting either entryhash, address, or height. All other parameters are optional.
+Returns a set of up to 50 transactions for the given parameters. The only requirement is setting either entryhash, address, or height. All other parameters are optional. The `executed` height MUST be `> 0` for the transaction to be valid. If the executed height is 0, the tx is pending. If the `executed` field is `< 0`, the tx is **rejected**. Anyone viewing txs should check the executed height.
 
 * `entryhash` (hex-encoded string): can be either *a winning OPR entry hash*, *a transaction chain entry hash*, or *an FCT Burn transaction id*, e.g.: `a33d4f334a2658c17d3f44158af75f1c32cc6b2f3de9ddc337064c93043d8db0`. Mutually exclusive with `address` and `height`.
 * `address` (string): transactions involving the address (as sender or recipient), e.g.: `FA3pPBWaVjZXhiFiUBdpvyjK84cvjWcZvZqoxeAEsH3rFCtEvEVt`. Mutually exclusive with `entryhash` and `height`.
