@@ -14,6 +14,7 @@
      * [Developers](https://github.com/pegnet/pegnetd/wiki/Developers)
         * [API](https://github.com/pegnet/pegnetd/wiki/API)
         * [CLI](https://github.com/pegnet/pegnetd/wiki/cli)
+        * [Sending a Transaction](https://github.com/pegnet/pegnetd/wiki/MakeTransaction)
  * [Contributing Quickstart](https://github.com/pegnet/pegnet/wiki/Developer-Quickstart)
      * [Setup Local Development Network](https://github.com/pegnet/pegnet/wiki/Developer-Enviroment)
 
